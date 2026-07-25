@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frango Assado do Tio Sérgio</title>
+</head>
+<body>
+    <h1>Frango Assado do Tio Sérgio</h1>
+    <hr>
+    <p>Faça seu pedido ou reserva com antecedência!</p>
+
+    <form action="https://webhook.site/4d4bef62-4d4e-4cfc-b03f-cc8522470ccd" method="post" enctype="multipart/form-data">
+        <detailes>
+            <summary><strong>Ver horários e regras de entrega</strong></summary>
+            <p>Atendemos no fim de semana. Entrega nas localidades do bairro Ipueiras das 08h às 12:30.</p>
+         </detailes>
+         <br>
+         <fieldset>
+            <legend>Dados do Cliente</legend>
+            <p>
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome_cliente" required placeholder="Digite seu nome completo">
+            </p>
+            <p>
+                <label for="telefone">Whatsapp / Telefone:</label>
+                <input type="tel" id="telefone" name="telefone_cliente" required placeholder="(89) 99999-9999">
+            </p>
+            <p>
+                <label for="email">E-mail (para confirmação):</label><br>
+                <input type="email" id="email" name="email_cliente" placeholder="seuemail@exemplo.com">
+            </p>
+         </fieldset>
+
+         <br>
+         <fieldset>
+            <legend> Detalhes do Pedido</legend>
+            <p>
+                <label for="prato">Escolha o prato principal:</label><br>
+                <select id="prato" name="prato_principal" required>
+                  <option values="">-- Selecione uma opção --</option>
+
+                  <optgroup label="Frangos Assados">
+                    <option value="frango_inteiro">Frango Inteiro</option>
+                    <option value="meio_frango">Meio Frango</option>
+                  </optgroup>
+                  
+                  <optgroup label="Marmitas">
+                    <option value="mugunza">Mugunzá</option>
+                    <option value="mao_de_vaca">Mão de Vaca</option>
+                    <option value="feijoada">Feijoada (Domingo)</option>
+                  </optgroup>
+                </select>
+            </p>
+            <p>
+                <label><strong>Acompanhamentos Extras:</strong></label><br>
+                <label><input type="checkbox" name="acompanhamento" value="farofa"> Farofa</label><br>
+                <label><input type="checkbox" name="acompanhamento" value="arroz"> Porção de Arroz</label>
+            </p>
+            <legend> Logística e Entrega</legend>
+            <p>
+                <label><strong>Forma de recebimento:</strong></label><br>
+                <label><input type="radio" name="forma_entrega" value="balcao" required> Retirar no Balcão</label>
+                <label><input type="radio" name="forma_entrega" value="delivery"> Entrega Delivery</label>
+            </p>
+            <p>
+                <label for=""Localidade">Sua Região/Localidade:</label><br>
+                <input type="text" id="localidade" name="localidade" list="lista_localidades" placeholder="Digite ou selecione">
+                <datalist id="lista_localidades">
+                    <option value="Ipueiras"></option>
+                    <option value="Baixio da Ipueiras"></option>
+                    <option value="Morro da Macambira"></option>
+                    <option value="Umari"></option>
+                </datalist>
+            </p>
+         </fieldset>
+         <br>
+         <p>
+            <label for="data_reserva">Data do Pedido:</label>
+            <input type="date" id="data_reserva" name="data_reserva" required>
+         </p>
+         <p>
+            <label for="hora_retirada">Hora de Retirada:</label><br>
+            <input type="time" id="hora_retirada" name="hora_retirada" min="08:00" max="12:30">
+         </p>
+         <p>
+            <label><strong>Forma de Pagamento:</strong></label><br>
+            <label><input type="radio" name="forma_pagamento" value="pix" required> PIX</label><br>
+            <label><input type="radio" name="forma_pagamento" value="dinheiro"> Dinheiro</label><br>
+        </p>
+        <p>
+            <label for="observacoes">Observações do Pedido:</label><br>
+            <textarea id="observacoes" name="observacoes" rows="4" cols="30" maxlength="200" placeholder="Ex: Enviar Troco para 50,00..."></textarea>
+         </p>
+         <p>
+            <label for="comprovante">Anexar Comprovante Pix:(Se pagou com o PIX)</label><br>
+            <input type="file" id="comprovante" name="comprovante_pix">
+         </p>
+         </fieldset>
+            <br>
+            <input type="submit" value="Confirmar e Enviar Pedido">
+        </form>
+
+</body>
+</html>
